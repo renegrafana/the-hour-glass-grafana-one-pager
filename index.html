@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0b0c0e; color: #e0e0e0; line-height: 1.6; }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f1923 50%, #1a0a2e 100%);
+    padding: 48px 40px 36px;
+    border-bottom: 3px solid #f46800;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .header h1 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .header .subtitle { font-size: 15px; color: #a0a0b0; font-weight: 400; }
+  .partner-badge {
+    background: rgba(244, 104, 0, 0.15); border: 1px solid #f46800;
+    padding: 6px 16px; border-radius: 20px; font-size: 12px;
+    color: #f46800; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .customer-context {
+    background: rgba(255,255,255,0.04); border-radius: 10px; padding: 20px 24px;
+    margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .ctx-item label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #888; display: block; margin-bottom: 4px; }
+  .ctx-item span { font-size: 14px; color: #fff; font-weight: 500; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 40px 48px; }
+
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 18px; font-weight: 700; color: #f46800;
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(244,104,0,0.25);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon { font-size: 20px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 20px 24px;
+  }
+  .card h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { padding: 5px 0; font-size: 13px; color: #c0c0c0; position: relative; padding-left: 18px; }
+  .card ul li::before { content: "✓"; position: absolute; left: 0; color: #3bba6f; font-weight: 700; font-size: 12px; }
+
+  .card.warn ul li::before { content: "⚠"; color: #f5a623; }
+
+  .comparison-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .comparison-table th {
+    text-align: left; padding: 10px 14px; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.8px; color: #888;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .comparison-table td {
+    padding: 10px 14px; font-size: 13px; color: #d0d0d0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .comparison-table td:first-child { font-weight: 500; color: #fff; width: 200px; }
+  .comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .tag-grafana { color: #f46800; font-weight: 600; }
+  .tag-sw { color: #6cbcf7; font-weight: 600; }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(244,104,0,0.08), rgba(59,186,111,0.06));
+    border: 1px solid rgba(244,104,0,0.2); border-radius: 10px; padding: 24px 28px;
+  }
+  .highlight-box h3 { color: #f46800; font-size: 16px; margin-bottom: 12px; }
+  .highlight-box p { font-size: 13px; color: #c0c0c0; margin-bottom: 8px; }
+
+  .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .platform-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 18px 20px; text-align: center;
+  }
+  .platform-card .emoji { font-size: 28px; margin-bottom: 8px; }
+  .platform-card h4 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .platform-card p { font-size: 12px; color: #a0a0a0; }
+
+  .cta-bar {
+    background: linear-gradient(135deg, #1a0a2e, #0f1923);
+    border: 1px solid #f46800; border-radius: 12px;
+    padding: 28px 32px; text-align: center; margin-top: 12px;
+  }
+  .cta-bar h3 { font-size: 18px; color: #fff; margin-bottom: 8px; }
+  .cta-bar p { font-size: 13px; color: #a0a0b0; }
+
+  .footer-note { font-size: 11px; color: #666; text-align: center; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+  @media (max-width: 768px) {
+    .customer-context, .two-col, .platform-grid { grid-template-columns: 1fr; }
+    .header { padding: 32px 20px 28px; }
+    .container { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <h1>Grafana Cloud for The Hour Glass</h1>
+      <div class="subtitle">From Network Monitoring to Unified Observability — A Strategic Technology Upgrade</div>
+    </div>
+    <div class="partner-badge">Partner: iZeno</div>
+  </div>
+  <div class="customer-context">
+    <div class="ctx-item">
+      <label>Customer</label>
+      <span>The Hour Glass Ltd (AGS.SI)</span>
+    </div>
+    <div class="ctx-item">
+      <label>Industry</label>
+      <span>Luxury Retail — 55+ boutiques, 11 countries</span>
+    </div>
+    <div class="ctx-item">
+      <label>Revenue</label>
+      <span>~USD $855M (274 employees)</span>
+    </div>
+    <div class="ctx-item">
+      <label>Incumbent Eval</label>
+      <span>SolarWinds NPM (network monitoring)</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: Network Monitoring -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📡</span> Network Monitoring — What Grafana Can Do</div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Grafana Cloud SNMP Integration</h3>
+        <ul>
+          <li>Out-of-the-box SNMP monitoring via Grafana Alloy with pre-built dashboards (Fleet Overview, Device Overview, Logs)</li>
+          <li>14 pre-configured alerts: interface down, CPU/memory spikes, packet errors, interface flapping, device reboots, FRU issues</li>
+          <li>Enhanced MIB support for Cisco, Juniper, and Mikrotik devices</li>
+          <li>Syslog collection (RFC3164/5424) enriched with device metadata for log–metric correlation</li>
+          <li>Dynamic device discovery via DNS, file, or HTTP (e.g., NetBox DCIM integration)</li>
+          <li>Supports SNMP v1/v2c/v3 with custom MIB modules and walk parameters</li>
+          <li>Key metrics: interface utilisation (ifHCInOctets/ifHCOutOctets), unicast/broadcast/multicast traffic, device health</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why Grafana for Network Monitoring</h3>
+        <ul>
+          <li><strong>Open standards:</strong> Built on Prometheus + OpenTelemetry — no vendor lock-in</li>
+          <li><strong>Unified collector:</strong> Grafana Alloy handles SNMP metrics AND syslog in one agent deployment</li>
+          <li><strong>Correlated views:</strong> Network metrics sit alongside application traces, logs, and infrastructure metrics in a single dashboard</li>
+          <li><strong>Cost-effective:</strong> Generous free tier (10K series, 3 users); consumption-based pricing scales with your needs</li>
+          <li><strong>Extensible:</strong> 700+ integrations and data source plugins — monitor network gear alongside databases, apps, and cloud services</li>
+          <li><strong>AI-ready:</strong> Grafana Assistant can query network metrics via natural language ("show me interfaces with >80% utilisation")</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Honest Comparison -->
+  <div class="section">
+    <div class="section-title"><span class="icon">⚖️</span> Grafana vs SolarWinds NPM — Honest Comparison</div>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th><span class="tag-grafana">Grafana Cloud</span></th>
+          <th><span class="tag-sw">SolarWinds NPM</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SNMP Monitoring</td>
+          <td>✅ Full support via Alloy + SNMP exporter with pre-built dashboards & 14 alerts</td>
+          <td>✅ Core strength — deep, purpose-built SNMP polling with wide MIB coverage</td>
+        </tr>
+        <tr>
+          <td>Auto-discovery</td>
+          <td>⚠️ Via DNS/HTTP/file-based service discovery (requires initial config)</td>
+          <td>✅ Built-in auto network device discovery with topology mapping</td>
+        </tr>
+        <tr>
+          <td>Network Topology Maps</td>
+          <td>⚠️ Not native — requires external tools or custom dashboards</td>
+          <td>✅ Native automated topology and dependency mapping</td>
+        </tr>
+        <tr>
+          <td>NetFlow / IPFIX / sFlow</td>
+          <td>⚠️ Possible via community exporters but not a turnkey integration</td>
+          <td>✅ Native NetFlow/IPFIX/sFlow analysis for traffic insights</td>
+        </tr>
+        <tr>
+          <td>Hop-by-hop Path Analysis</td>
+          <td>❌ No native equivalent to NetPath</td>
+          <td>✅ NetPath™ provides internet path visibility</td>
+        </tr>
+        <tr>
+          <td>Alerting & Thresholds</td>
+          <td>✅ Flexible multi-signal alerting with PromQL-based rules and AI-assisted anomaly insights</td>
+          <td>✅ Anomaly-based alerting with dynamic baseline thresholds</td>
+        </tr>
+        <tr>
+          <td>Dashboards & Visualisation</td>
+          <td>✅ Industry-leading — highly customisable, multi-source dashboards</td>
+          <td>✅ Solid pre-built dashboards, less customisable</td>
+        </tr>
+        <tr>
+          <td>Beyond Networking</td>
+          <td>✅ Full-stack: metrics, logs, traces, profiles, synthetics, IRM, AI assistant</td>
+          <td>⚠️ Separate products required (SWO suite); additional licensing</td>
+        </tr>
+        <tr>
+          <td>Vendor Lock-in</td>
+          <td>✅ Open source core; OpenTelemetry/Prometheus native; data portability</td>
+          <td>⚠️ Proprietary platform; migration complexity</td>
+        </tr>
+        <tr>
+          <td>Pricing Model</td>
+          <td>✅ Consumption-based; generous free tier; predictable scaling</td>
+          <td>⚠️ Per-node/per-year licensing (~$1,638+/yr); cost grows with node count</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.2); border-radius: 8px; padding: 16px 20px; margin-top: 16px;">
+      <p style="font-size: 13px; color: #d0c0a0;"><strong>💡 Bottom line:</strong> SolarWinds is a purpose-built network monitoring suite with deeper out-of-the-box network-specific features like auto-discovery, topology maps, and NetFlow analysis. <strong>Grafana covers ~80% of network monitoring needs</strong> and delivers strong SNMP, alerting, and visualisation — but its real differentiation is that network monitoring becomes one part of a unified observability platform rather than a standalone silo. If The Hour Glass's primary need is <em>only</em> network device monitoring, SolarWinds has an edge. If the goal is a <strong>modern, unified platform</strong> that starts with networking and expands across the entire IT estate, Grafana is the strategic choice.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Unified Observability -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔭</span> The Bigger Play — Unified Observability Platform</div>
+    <div class="highlight-box" style="margin-bottom: 20px;">
+      <h3>Why This Matters for The Hour Glass</h3>
+      <p>With 55+ boutiques across 11 countries, an e-commerce presence spanning Magento, Shopify, and WooCommerce, plus backend systems on MySQL, Snowflake, and SugarCRM — The Hour Glass runs a <strong>diverse and distributed IT estate</strong>. Today's challenge isn't just network monitoring; it's <strong>correlating signals across all these systems</strong> to reduce downtime and deliver seamless customer experiences across every touchpoint.</p>
+      <p>Grafana Cloud replaces fragmented, siloed tools with a <strong>single pane of glass</strong> — unifying metrics, logs, traces, alerting, synthetic monitoring, and incident response into one platform.</p>
+    </div>
+
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="emoji">📊</div>
+        <h4>Metrics (Grafana Mimir)</h4>
+        <p>Infrastructure & application metrics at scale. Prometheus-compatible. Monitor servers, network devices, databases, and cloud resources.</p>
+      </div>
+      <div class="platform-card">
+        <div class="emoji">📝</div>
+        <h4>Logs (Grafana Loki)</h4>
+        <p>Centralised log aggregation from network devices (syslog), applications, and infrastructure. Index-free for cost efficiency.</p>
+      </div>
+      <div class="platform-card">
+        <div class="emoji">🔍</div>
+        <h4>Traces (Grafana Tempo)</h4>
+        <p>Distributed tracing for e-commerce transactions. Track a customer's journey from web storefront to payment processing to CRM.</p>
+      </div>
+      <div class="platform-card">
+        <div class="emoji">🌐</div>
+        <h4>Synthetic Monitoring</h4>
+        <p>Proactive uptime checks for thehourglass.com and boutique POS endpoints from global locations — know before customers complain.</p>
+      </div>
+      <div class="platform-card">
+        <div class="emoji">🚨</div>
+        <h4>Alerting & IRM</h4>
+        <p>Unified on-call scheduling, escalation chains, and incident response. Route alerts to the right team with full context from all signals.</p>
+      </div>
+      <div class="platform-card">
+        <div class="emoji">🔗</div>
+        <h4>Grafana Alloy (Collector)</h4>
+        <p>Single agent replaces multiple collectors (Prometheus, Fluentd, SNMP exporter). One config, one deployment, all signals.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <p style="font-size: 13px; color: #a0a0b0;"><strong>Case Study:</strong> Tally Group, a global SaaS company, migrated to Grafana Cloud in just <strong>6 weeks</strong> — unifying metrics, logs, traces, alerting, synthetics, and IRM into a single platform. Results: reduced alert storms, automated health checks, faster incident triage, and cost optimisation via adaptive telemetry.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Alerting & IRM -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🚨</span> Alerting & Incident Response Management (IRM)</div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Grafana Alerting</h3>
+        <ul>
+          <li>Multi-signal alert rules across metrics, logs, and traces using PromQL, LogQL, TraceQL</li>
+          <li>Flexible notification routing: Slack, Teams, email, webhook, PagerDuty, and more</li>
+          <li>Alert grouping and silencing to reduce noise and alert fatigue</li>
+          <li>Pre-built alerts for SNMP (14 alerts), Kubernetes, databases, and 700+ integrations</li>
+          <li>Grafana-managed or Mimir/Loki-managed rules for distributed environments</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Grafana Cloud IRM</h3>
+        <ul>
+          <li>Unified on-call management + incident response in a single app (merged OnCall + Incident)</li>
+          <li>On-call rotation scheduling with shift swaps, overrides, and calendar integrations</li>
+          <li>Escalation chains ensuring the right responder is notified at the right time</li>
+          <li>Real-time incident coordination with severity levels, statuses, and assigned roles</li>
+          <li>Post-incident reviews and insights dashboards to track MTTR and improvement areas</li>
+          <li>Mobile and chat-first collaboration (Slack, Microsoft Teams)</li>
+          <li>Migration paths from PagerDuty, Opsgenie, and Splunk OnCall</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Grafana Assistant -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🤖</span> Grafana Assistant — AI-Powered Observability</div>
+    <div class="highlight-box">
+      <h3>Lower MTTR, Reduce Cognitive Load, Accelerate Every Workflow</h3>
+      <p style="margin-bottom: 16px;">Grafana Assistant is an AI agent embedded directly in Grafana Cloud. It acts as an <strong>AI co-pilot</strong> for operators, developers, and SREs — enabling natural-language interaction with all your observability data.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <p style="color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 8px;">🔎 Assistant Investigations (SRE Agent)</p>
+          <ul style="list-style: none; padding: 0;">
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Kicks off multi-step investigations from any alert</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Analyses metrics, logs, traces, and profiles in parallel</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Uses a knowledge graph to correlate signals across the stack</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Generates hypotheses and actionable remediation steps</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Keeps human in the loop — adapts to your input</li>
+          </ul>
+        </div>
+        <div>
+          <p style="color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 8px;">💬 Natural Language Workflows</p>
+          <ul style="list-style: none; padding: 0;">
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Write PromQL, LogQL, TraceQL queries from plain English</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Build and optimise dashboards via chat</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Generate instant log and error explanations</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Automate incident summaries and routine checks</li>
+            <li style="font-size: 12px; padding: 3px 0; color: #c0c0c0;">• Accessible to all skill levels — lowers expertise barrier</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 14px 18px; margin-top: 16px;">
+        <p style="font-size: 12px; color: #f46800; font-weight: 600; margin-bottom: 4px;">CUSTOMER QUOTE</p>
+        <p style="font-size: 13px; color: #d0d0d0; font-style: italic;">"One of the biggest use cases for us is reducing the cognitive load on engineers. Grafana Assistant helps us get to root cause faster—without needing deep expertise in every part of our complex system. That lowers training time and reduces risk if one of our experts leaves."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Recommended Approach -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🗺️</span> Recommended Approach — Land & Expand</div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <div class="card" style="border-top: 3px solid #3bba6f;">
+        <h3 style="color: #3bba6f;">Phase 1: Network Monitoring</h3>
+        <ul>
+          <li>Deploy Grafana Alloy with SNMP integration across network devices</li>
+          <li>Activate pre-built SNMP dashboards and 14 alerts</li>
+          <li>Configure syslog collection for device logs</li>
+          <li>Replace SolarWinds evaluation with Grafana Cloud</li>
+          <li><strong>Timeline:</strong> 2–4 weeks</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top: 3px solid #f46800;">
+        <h3 style="color: #f46800;">Phase 2: Unified Platform</h3>
+        <ul>
+          <li>Extend to infrastructure metrics (servers, databases, cloud)</li>
+          <li>Centralise application logs from e-commerce (Magento, Shopify) and CRM (SugarCRM)</li>
+          <li>Implement Grafana Alerting with IRM for on-call and incident response</li>
+          <li>Deploy synthetic monitoring for customer-facing endpoints</li>
+          <li><strong>Timeline:</strong> 4–8 weeks</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top: 3px solid #6cbcf7;">
+        <h3 style="color: #6cbcf7;">Phase 3: AI & Optimisation</h3>
+        <ul>
+          <li>Enable Grafana Assistant for natural-language workflows</li>
+          <li>Activate Assistant Investigations for AI-guided root cause analysis</li>
+          <li>Roll out adaptive telemetry for cost optimisation</li>
+          <li>Implement application tracing for e-commerce transaction visibility</li>
+          <li><strong>Timeline:</strong> Ongoing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-bar">
+    <h3>Ready to Get Started?</h3>
+    <p>iZeno + Grafana Labs can run a <strong>Proof of Concept</strong> with The Hour Glass's existing network devices in as little as 2 weeks.<br>Start with network monitoring, expand to unified observability — all on one platform.</p>
+    <p style="margin-top: 12px; font-size: 12px; color: #888;">Contact: Rene Wong, Strategic Channel Manager, Grafana Labs — rene.wong@grafana.com</p>
+  </div>
+
+  <div class="footer-note">
+    Prepared by Grafana Labs Channel Team for iZeno · April 2026 · Confidential
+  </div>
+
+</div>
+</body>
+</html>
